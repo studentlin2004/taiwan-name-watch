@@ -1,0 +1,157 @@
+export type Status = "verified" | "review" | "history";
+export type Kind = "standard" | "site" | "organization" | "airline" | "incident";
+
+export type WatchCase = {
+  id: string;
+  code: string;
+  name: string;
+  publisher: string;
+  kind: Kind;
+  status: Status;
+  phrase: string;
+  where: string;
+  url: string;
+  checked: string;
+  summary: string;
+  canDo: string;
+  doNot: string;
+};
+
+export const SNAPSHOT = "2026-11-30";
+
+export const KIND_LABEL: Record<Kind, string> = {
+  standard: "標準",
+  site: "網站",
+  organization: "組織",
+  airline: "航空",
+  incident: "事件",
+};
+
+export const STATUS_LABEL: Record<Status, string> = {
+  verified: "已核實",
+  review: "待複查",
+  history: "已結案",
+};
+
+export const cases: WatchCase[] = [
+  {
+    id: "iso-3166",
+    code: "TW-01",
+    name: "ISO 3166-1",
+    publisher: "國際標準化組織（瑞士）",
+    kind: "standard",
+    status: "verified",
+    phrase: "Taiwan, Province of China",
+    where: "公開瀏覽平台對代碼 TW 的短名。小寫形式為 Taiwan (Province of China)。數字碼 158。獨立欄標示 No。",
+    url: "https://www.iso.org/obp/ui/#iso:code:3166:TW",
+    checked: "2026-11-30",
+    summary:
+      "這是目前影響最大的一筆。軟體、資料庫、地圖與下拉選單常直接套用 ISO 國名。ISO 公開說明名稱來自聯合國來源，並表示以此保持政治中立。同一套標準裡，台灣也出現在中國的一級行政區目錄，代碼為 CN-TW。",
+    canDo: "截下短名、代碼與獨立欄，連同本頁說明送給外交部，請其透過友邦與 ISO 3166 維護機構持續推動。",
+    doNot: "不要期待一封民眾信就能改掉國際標準。這不是某個網站打錯字。",
+  },
+  {
+    id: "mastersportal",
+    code: "TW-02",
+    name: "Mastersportal",
+    publisher: "Studyportals（荷蘭）",
+    kind: "site",
+    status: "verified",
+    phrase: "Taiwan (China)",
+    where: "碩士搜尋頁的標題、大標題，以及城市欄，例如 Taipei, Taiwan (China)。",
+    url: "https://www.mastersportal.com/search/master/taiwan",
+    checked: "2026-11-30",
+    summary:
+      "頁面當時仍在線，標題為 Master's degrees in Taiwan (China)。這是留學平台，學生會直接看到。它是民間網站，不是荷蘭政府。",
+    canDo: "再打開一次確認文字還在，截圖後用「行動」頁的英文信寄出，要求改為 Taiwan。",
+    doNot: "不要在還沒截到當天頁面時就發文。不要把這筆寫成荷蘭政府的官方立場。",
+  },
+  {
+    id: "un-m49",
+    code: "TW-03",
+    name: "聯合國統計用地區代碼 M49",
+    publisher: "聯合國統計司",
+    kind: "organization",
+    status: "review",
+    phrase: "Taiwan Province of China",
+    where: "代碼 158 的統計用名稱。ISO 公開說自己的國名來自這裡與聯合國國名公報。",
+    url: "https://unstats.un.org/unsd/methodology/m49/",
+    checked: "尚未逐列核對線上表",
+    summary:
+      "文獻與 ISO 的說明都指向這個名稱。它用於統計，不是聯合國會籍。送出前應自己打開對照表，確認代碼 158 當下的寫法，再和 ISO 放在同一封說明裡。",
+    canDo: "打開對照表，找到 158，截圖。若仍是該名稱，併入給外交部的 ISO 說明。",
+    doNot: "不要把它拆成另一個「網站打錯字」。它和 ISO 是同一條線。",
+  },
+  {
+    id: "airlines-2018",
+    code: "TW-04",
+    name: "外國航空公司訂票頁",
+    publisher: "多家航空公司；壓力來自中國民航局",
+    kind: "airline",
+    status: "review",
+    phrase: "Taiwan, China 或 Taiwan, Province of China",
+    where: "2018 年訂票網站的國家欄。美國三大航空公司後來多半改成只標城市。",
+    url: "https://www.taipeitimes.com/News/front/archives/2020/05/11/2003736184",
+    checked: "2020 年外交部回覆；2026 年未逐家複查",
+    summary:
+      "2018 年 4 月，中國民航局要求外航把台灣標成中國的一部分。2020 年 5 月，外交部答覆立委：22 家已改正，仍有 39 家使用類似用語，但未公開名單，以免這些公司再受壓。",
+    canDo: "自己打開要查的航空公司訂票頁，看到原文才寄信、才公開。每家各算一筆。",
+    doNot: "不要把 2018 年的名單當成 2026 年的名單。",
+  },
+  {
+    id: "cebu-pacific",
+    code: "TW-05",
+    name: "Cebu Pacific",
+    publisher: "宿霧太平洋航空（菲律賓）",
+    kind: "airline",
+    status: "review",
+    phrase: "Taiwan (China)",
+    where: "維基百科「Taiwan, China」條目記載該公司曾在網站改用此標註。",
+    url: "https://en.wikipedia.org/wiki/Taiwan,_China",
+    checked: "二手記載，訂票頁尚未核對",
+    summary:
+      "這是二手來源，不是訂票頁截圖。在打開宿霧太平洋的訂票或目的地頁、看到原文之前，不能當成已核實。",
+    canDo: "搜尋其官網目的地選單。看到原文就截圖，再用「行動」頁的航空公司短信。",
+    doNot: "不要只憑百科寄抗議信。",
+  },
+  {
+    id: "who-2011",
+    code: "TW-06",
+    name: "世界衛生組織內部備忘錄",
+    publisher: "WHO 秘書處",
+    kind: "incident",
+    status: "history",
+    phrase: "Taiwan Province of China",
+    where: "2010 年 9 月 14 日內部備忘錄，2011 年 5 月見報。",
+    url: "https://www.taipeitimes.com/News/front/archives/2011/05/10/2003502850/1",
+    checked: "歷史文件，不是 2026 年網頁",
+    summary:
+      "備忘錄要求各單位使用「Taiwan Province of China」，並稱這是與北京安排下的用語。台灣 2009 至 2016 年曾以 Chinese Taipei 獲邀列席世衛大會，2017 年起邀請中斷。Chinese Taipei 與 Taiwan, China 不是同一件事。",
+    canDo: "當作背景，說明聯合國系統內部用語從哪裡來。若要反映現行文件，先找到今年的原文。",
+    doNot: "不要寫成 WHO 網站今天仍在首頁這樣標。",
+  },
+  {
+    id: "jhu-2020",
+    code: "TW-07",
+    name: "約翰斯霍普金斯疫情儀表板",
+    publisher: "Johns Hopkins CSSE（美國）",
+    kind: "incident",
+    status: "history",
+    phrase: "Taipei and environs, China",
+    where: "2020 年 3 月 COVID-19 儀表板，短暫使用後改正。",
+    url: "https://www.reuters.com/article/world/top-us-college-backs-down-on-taiwan-naming-on-virus-map-after-protest-idUSKBN20Z04J/",
+    checked: "已結案",
+    summary:
+      "儀表板一度把台灣放在類似「Taipei and environs, China」的欄位。外交部抗議後，校方改回 Taiwan，並表示依美國國務院用法。這是已改正的美國案例，不是現行頁面。",
+    canDo: "用來說明：被指出來之後，民間機構可以改。",
+    doNot: "不要列進「美國現在仍這樣稱呼」的清單。",
+  },
+];
+
+export function getCase(id: string) {
+  return cases.find((item) => item.id === id);
+}
+
+export function countStatus(status: Status) {
+  return cases.filter((item) => item.status === status).length;
+}
