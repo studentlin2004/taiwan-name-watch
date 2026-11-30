@@ -41,12 +41,12 @@ export const cases: WatchCase[] = [
     publisher: "國際標準化組織（瑞士）",
     kind: "standard",
     status: "verified",
-    phrase: "Taiwan, Province of China",
-    where: "公開瀏覽平台對代碼 TW 的短名。小寫形式為 Taiwan (Province of China)。數字碼 158。獨立欄標示 No。",
+    phrase: "TAIWAN, PROVINCE OF CHINA / Taiwan (Province of China)",
+    where: "公開瀏覽平台對代碼 TW 的大寫短名與小寫短名。Alpha-3 代碼 TWN，數字碼 158，獨立欄標示 No。",
     url: "https://www.iso.org/obp/ui/#iso:code:3166:TW",
     checked: "2026-11-30",
     summary:
-      "這是目前影響最大的一筆。軟體、資料庫、地圖與下拉選單常直接套用 ISO 國名。ISO 公開說明名稱來自聯合國來源，並表示以此保持政治中立。同一套標準裡，台灣也出現在中國的一級行政區目錄，代碼為 CN-TW。",
+      "這是目前影響最大的一筆。軟體、資料庫、地圖與下拉選單常直接套用 ISO 國名。ISO 歷史 FAQ 說明名稱來自聯合國來源，並表示以此保持政治中立。同一套標準裡，台灣也出現在中國的一級行政區目錄，代碼曾為 CN-71，2017 年改為 CN-TW（Taiwan Sheng）。",
     canDo: "截下短名、代碼與獨立欄，連同本頁說明送給外交部，請其透過友邦與 ISO 3166 維護機構持續推動。",
     doNot: "不要期待一封民眾信就能改掉國際標準。這不是某個網站打錯字。",
   },
@@ -58,13 +58,15 @@ export const cases: WatchCase[] = [
     kind: "site",
     status: "verified",
     phrase: "Taiwan (China)",
-    where: "碩士搜尋頁的標題、大標題，以及城市欄，例如 Taipei, Taiwan (China)。",
+    where:
+      "非台灣訪客視角下的碩士搜尋頁標題（240 Master's degrees in Taiwan (China)）、麵包屑、簡介、Location 篩選欄，以及城市欄（例如 Taichung, Taiwan (China)；Taipei, Taiwan (China)）。",
     url: "https://www.mastersportal.com/search/master/taiwan",
     checked: "2026-11-30",
     summary:
-      "頁面當時仍在線，標題為 Master's degrees in Taiwan (China)。這是留學平台，學生會直接看到。它是民間網站，不是荷蘭政府。",
-    canDo: "再打開一次確認文字還在，截圖後用「行動」頁的英文信寄出，要求改為 Taiwan。",
-    doNot: "不要在還沒截到當天頁面時就發文。不要把這筆寫成荷蘭政府的官方立場。",
+      "2026-11-30 實測發現依訪客國籍分流顯示：台灣連線預設套用 Personalised for students from Taiwan 時顯示為 Taiwan；但切換為非台灣國籍（如 Netherlands）後，標題即變為 240 Master's degrees in Taiwan (China)，真正查詢來台留學的國際學生看到的仍是 Taiwan (China)。它是民間網站，不是荷蘭政府。",
+    canDo:
+      "在台灣開啟時，先將頁面上的 Personalised for students from 切為外國國籍（如 Netherlands），確認看到 Taiwan (China) 並截圖後，再用「行動」頁的英文信寄出，要求對所有訪客統一改為 Taiwan。",
+    doNot: "不要在還沒切到外國視角截到當天頁面時就發文。不要把這筆寫成荷蘭政府的官方立場。",
   },
   {
     id: "un-m49",

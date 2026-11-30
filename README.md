@@ -4,7 +4,13 @@
 
 這不是自動爬蟲，也不是對國家的敵我名單。每一筆都有出處，並分成已核實、待複查、已結案。
 
-可以打開來看的版本在預覽裡。這份庫是頁面與資料，給人和其他 AI 讀、改。它不是一份單獨 `npm install` 就能跑起來的完整專案。
+本機執行與建置（Vite + React + TanStack Router + Tailwind CSS v4）：
+
+```bash
+npm install
+npm run dev      # 啟動本機開發伺服器
+npm run build    # 產出靜態網站至 dist/
+```
 
 文字清冊：[us-websites-taiwan-china-naming](https://github.com/studentlin2004/us-websites-taiwan-china-naming)
 

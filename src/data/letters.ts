@@ -10,17 +10,17 @@ export const letters: Letter[] = [
   {
     id: "mastersportal",
     title: "給 Mastersportal",
-    when: "打開頁面、確認文字還在、截圖之後再寄。",
-    subject: "Request to list Taiwan as Taiwan, not Taiwan (China)",
+    when: "在台灣打開頁面時，先將 Personalised for students from 切為外國國籍，確認看到 Taiwan (China) 並截圖後再寄。",
+    subject: "Request to list Taiwan as Taiwan for all visitors, not Taiwan (China)",
     body: `Hello,
 
-Your public pages currently label Taiwan as "Taiwan (China)".
-One example, checked on [日期]:
+Your public pages currently label Taiwan as "Taiwan (China)" for international visitors outside Taiwan.
+One example, checked on [日期] (with visitor nationality set to Netherlands):
 https://www.mastersportal.com/search/master/taiwan
 
-The page title reads "Master's degrees in Taiwan (China)", and city lines read "Taipei, Taiwan (China)".
+While visitors set to Taiwan are shown "Taiwan", international students see the heading "240 Master's degrees in Taiwan (China)", and city lines read "Taichung, Taiwan (China)" and "Taipei, Taiwan (China)".
 
-Please change this to "Taiwan". Taiwan is a self-governing democracy. "Taiwan (China)" is not a neutral description, and it misleads students who use your site.
+Please list Taiwan consistently as "Taiwan" for all visitors. Taiwan is a self-governing democracy. "Taiwan (China)" is not a neutral description, and it misleads international students who use your site.
 
 I have attached a screenshot of the page as it appeared on [日期].
 
@@ -36,11 +36,11 @@ Thank you,
 
 我是民眾，不代表任何機關。整理兩則目前仍可在公開網頁看到的資料，供貴部判斷是否納入既有交涉。
 
-一、ISO 3166-1 公開瀏覽平台對代碼 TW 的短名仍為 Taiwan, Province of China，數字碼 158，並將獨立欄標示為 No。
+一、ISO 3166-1 公開瀏覽平台對代碼 TW 的短名仍為 TAIWAN, PROVINCE OF CHINA / Taiwan (Province of China)，Alpha-3 代碼 TWN，數字碼 158，並將獨立欄標示為 No（同時 CN 一級行政區仍列 CN-TW）。
 頁面：https://www.iso.org/obp/ui/#iso:code:3166:TW
 截圖日期：[填日期]
 
-二、荷蘭留學平台 Mastersportal 公開頁仍將台灣標為 Taiwan (China)。
+二、荷蘭留學平台 Mastersportal 公開頁對非台灣國籍訪客（如切換為荷蘭視角）仍將台灣標為 Taiwan (China)，標題顯示 240 Master's degrees in Taiwan (China)（台灣連線預設視角則隱藏括號顯示 Taiwan）。
 頁面：https://www.mastersportal.com/search/master/taiwan
 截圖日期：[填日期]
 
