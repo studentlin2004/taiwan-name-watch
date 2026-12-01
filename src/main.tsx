@@ -6,6 +6,7 @@ import "./styles.css";
 
 const router = createRouter({
   routeTree,
+  basepath: import.meta.env.BASE_URL,
   scrollRestoration: true,
 });
 
