@@ -4,7 +4,7 @@
 
 ## 這份庫是什麼
 
-台名觀測的頁面與資料。相關文字清冊在
+台灣國際名稱守望（Taiwan Name Watch）的頁面與資料。相關文字清冊在
 https://github.com/studentlin2004/us-websites-taiwan-china-naming
 兩份要一起改：案例事實以 `src/data/cases.ts` 和清冊庫的 `INVENTORY.md` 為準，不要各寫各的。
 

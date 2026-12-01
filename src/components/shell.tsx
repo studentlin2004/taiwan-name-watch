@@ -31,9 +31,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-muted">TAIWAN NAME WATCH</p>
-            <Link to="/" className="font-serif text-3xl font-semibold leading-tight">
-              台名觀測
+            <Link to="/" className="mt-0.5 block font-serif text-2xl font-semibold leading-tight sm:text-3xl">
+              台灣國際名稱守望
             </Link>
+            <p className="mt-1 text-xs text-muted">誤標清冊與更正行動</p>
           </div>
           <p className="font-mono text-xs text-muted">觀測日 {SNAPSHOT}</p>
         </div>
@@ -55,6 +56,14 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>只記錄公開標註。不對整國定性，不公開私人資料。</p>
           <div className="flex flex-wrap items-center gap-4">
+            <a
+              className="underline decoration-line underline-offset-4 hover:text-ink"
+              href="https://github.com/studentlin2004/taiwan-name-watch/issues/new?title=%5B%E5%9B%9E%E5%A0%B1%E6%96%B0%E8%AA%A4%E6%A8%99%5D+%E7%B6%B2%E7%AB%99%E6%88%96%E6%A9%9F%E6%A7%8B%E5%90%8D%E7%A8%B1&body=%E8%AB%8B%E6%8F%90%E4%BE%9B%E4%BB%A5%E4%B8%8B%E8%B3%87%E8%A8%8A%EF%BC%88%E7%B6%93%E4%BA%BA%E5%B7%A5%E6%A0%B8%E5%AF%A6%E6%88%AA%E5%9C%96%E5%BE%8C%E5%88%97%E5%85%A5%E6%B8%85%E5%86%8A%EF%BC%89%EF%BC%9A%0A%0A1.+%E7%B6%B2%E7%AB%99%EF%BC%8F%E6%A9%9F%E6%A7%8B%E5%90%8D%E7%A8%B1%EF%BC%9A%0A2.+%E5%8E%9F%E5%A7%8B%E7%B6%B2%E5%9D%80%EF%BC%9A%0A3.+%E9%A0%81%E9%9D%A2%E4%B8%8A%E9%A1%AF%E7%A4%BA%E7%9A%84%E5%8E%9F%E6%96%87%EF%BC%88%E4%BE%8B%E5%A6%82+Taiwan%2C+China%EF%BC%89%EF%BC%9A%0A4.+%E7%99%BC%E7%8F%BE%E6%97%A5%E6%9C%9F%EF%BC%9A%0A5.+%E8%AB%8B%E7%9B%B4%E6%8E%A5%E6%8B%96%E6%9B%B3%E4%B8%8A%E5%82%B3%E7%95%B6%E6%97%A5%E6%88%AA%E5%9C%96%EF%BC%9A"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              回報新誤標網站
+            </a>
             <button
               type="button"
               onClick={() => setSupportOpen(true)}

@@ -97,7 +97,7 @@ await browser.close();
 
 const checkedDate = new Date().toISOString().slice(0, 10);
 const lines = [
-  `# 台名觀測每週自動巡檢報告 (${checkedDate})`,
+  `# 台灣國際名稱守望每週自動巡檢報告 (${checkedDate})`,
   "",
   "| 案例 | 預期偵測字樣 | 巡檢結果 | 頁面摘要 / 備註 |",
   "|------|--------------|----------|-----------------|",
