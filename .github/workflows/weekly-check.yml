@@ -1,0 +1,54 @@
+name: Weekly Case Check
+
+on:
+  schedule:
+    # Every Monday at 01:00 UTC (09:00 Asia/Taipei)
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify-cases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.50.0
+          npx playwright install --with-deps chromium
+
+      - name: Run weekly verification
+        run: node .github/scripts/weekly-check.mjs
+
+      - name: Open issue when status changes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const meta = JSON.parse(fs.readFileSync("weekly-check-meta.json", "utf8"));
+            const body = fs.readFileSync("weekly-check-report.md", "utf8");
+
+            core.summary.addRaw(body).write();
+
+            if (!meta.hasChangeOrWarning && context.eventName === "schedule") {
+              core.info("All verified cases still show expected phrases; no issue needed.");
+              return;
+            }
+
+            const title = `[自動巡檢] ${meta.checkedDate} 標註狀態變動／複查通知`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+            });

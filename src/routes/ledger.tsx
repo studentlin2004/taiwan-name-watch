@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Shell } from "@/components/shell";
+import { HistoryCollapsibleRow } from "@/components/history-row";
 import { KindMark, StatusMark } from "@/components/marks";
+import { Shell } from "@/components/shell";
 import { cases, KIND_LABEL, STATUS_LABEL, type Kind, type Status } from "@/data/cases";
 import { useHandled } from "@/lib/handled";
 
@@ -27,11 +28,14 @@ function Ledger() {
     });
   }, [query, status, kind]);
 
+  const activeRows = rows.filter((item) => item.status !== "history");
+  const historyRows = rows.filter((item) => item.status === "history");
+
   return (
     <Shell>
       <h1 className="font-serif text-4xl font-semibold">清冊</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        {rows.length} 筆符合條件。已處理只存在這台瀏覽器，不會上傳。
+        {rows.length} 筆符合條件。已結案舊紀錄自動收合為單行；「已處理」勾選只存在這台瀏覽器。
       </p>
 
       <label className="mt-6 block">
@@ -66,25 +70,55 @@ function Ledger() {
       </div>
 
       {rows.length === 0 ? (
-        <p className="mt-8 border border-line bg-card px-4 py-6 text-sm text-muted">沒有符合的紀錄。換個詞，或把篩選改回全部。</p>
+        <p className="mt-8 border border-line bg-card px-4 py-6 text-sm text-muted">
+          沒有符合的紀錄。換個詞，或把篩選改回全部。
+        </p>
       ) : (
-        <ul className="mt-6 divide-y divide-line border-y border-line">
-          {rows.map((item) => (
-            <li key={item.id}>
-              <Link to="/cases/$id" params={{ id: item.id }} className="block py-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-muted">{item.code}</span>
-                  <StatusMark status={item.status} />
-                  <KindMark kind={item.kind} />
-                  {ids.includes(item.id) ? <span className="font-mono text-xs text-muted">已處理</span> : null}
-                </div>
-                <p className="mt-2 text-lg font-medium">{item.name}</p>
-                <p className="font-mono text-sm">{item.phrase}</p>
-                <p className="mt-1 text-sm text-muted">{item.publisher}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <>
+          {activeRows.length > 0 ? (
+            <ul className="mt-6 divide-y divide-line border-y border-line">
+              {activeRows.map((item) => (
+                <li key={item.id}>
+                  <Link to="/cases/$id" params={{ id: item.id }} className="block py-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs text-muted">{item.code}</span>
+                      <StatusMark status={item.status} />
+                      <KindMark kind={item.kind} />
+                      {item.screenshot ? (
+                        <span className="font-mono text-xs text-muted">附截圖</span>
+                      ) : null}
+                      {ids.includes(item.id) ? (
+                        <span className="font-mono text-xs text-stamp">✓ 已處理</span>
+                      ) : null}
+                    </div>
+                    <p className="mt-2 text-lg font-medium">{item.name}</p>
+                    <p className="font-mono text-sm">{item.phrase}</p>
+                    <p className="mt-1 text-sm text-muted">{item.publisher}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {historyRows.length > 0 ? (
+            <div className="mt-8">
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="font-serif text-lg font-semibold text-muted">
+                  已結案／舊紀錄（{historyRows.length} 筆，單行摺疊）
+                </h2>
+              </div>
+              <ul className="mt-2 divide-y divide-line border-y border-line">
+                {historyRows.map((item) => (
+                  <HistoryCollapsibleRow
+                    key={item.id}
+                    item={item}
+                    handled={ids.includes(item.id)}
+                  />
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </>
       )}
     </Shell>
   );
