@@ -260,6 +260,10 @@ function LetterCard({
     ? `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(filledBody)}`
     : undefined;
 
+  const gmailHref = to
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(filledBody)}`
+    : undefined;
+
   const subjectLen = subject.length;
   const bodyLen = filledBody.length;
   const subjectOver = mofaSpec ? subjectLen > mofaSpec.subjectLimit : false;
@@ -295,13 +299,25 @@ function LetterCard({
         </div>
 
         <div className="flex flex-wrap gap-2">
+          {gmailHref ? (
+            <a
+              href={gmailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={recordAction}
+              className="inline-flex items-center justify-center border border-ink bg-ink px-4 py-2.5 text-sm text-paper"
+            >
+              用 Gmail 網頁版寄信 ↗
+            </a>
+          ) : null}
+
           {mailtoHref ? (
             <a
               href={mailtoHref}
               onClick={recordAction}
-              className="inline-flex items-center justify-center border border-ink bg-ink px-4 py-2.5 text-sm text-paper"
+              className="inline-flex items-center justify-center border border-ink bg-paper px-4 py-2.5 text-sm text-ink"
             >
-              開啟郵件寄給該機構
+              開啟系統郵件 App
             </a>
           ) : null}
 
