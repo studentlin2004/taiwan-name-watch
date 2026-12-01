@@ -4,7 +4,7 @@
 
 這不是自動爬蟲，也不是對國家的敵我名單。每一筆都有出處，並分成已核實、待複查、已結案。
 
-線上網站：<https://studentlin2004.github.io/taiwan-name-watch/>
+線上網站：<https://pilotroger.com/taiwan-name-watch/>（備用鏡像：<https://studentlin2004.github.io/taiwan-name-watch/>）
 
 本機執行與建置（Vite + React + TanStack Router + Tailwind CSS v4）：
 
