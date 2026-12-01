@@ -58,7 +58,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="flex flex-wrap items-center gap-4">
             <a
               className="underline decoration-line underline-offset-4 hover:text-ink"
-              href="https://github.com/studentlin2004/taiwan-name-watch/issues/new?title=%5B%E5%9B%9E%E5%A0%B1%E6%96%B0%E8%AA%A4%E6%A8%99%5D+%E7%B6%B2%E7%AB%99%E6%88%96%E6%A9%9F%E6%A7%8B%E5%90%8D%E7%A8%B1&body=%E8%AB%8B%E6%8F%90%E4%BE%9B%E4%BB%A5%E4%B8%8B%E8%B3%87%E8%A8%8A%EF%BC%88%E7%B6%93%E4%BA%BA%E5%B7%A5%E6%A0%B8%E5%AF%A6%E6%88%AA%E5%9C%96%E5%BE%8C%E5%88%97%E5%85%A5%E6%B8%85%E5%86%8A%EF%BC%89%EF%BC%9A%0A%0A1.+%E7%B6%B2%E7%AB%99%EF%BC%8F%E6%A9%9F%E6%A7%8B%E5%90%8D%E7%A8%B1%EF%BC%9A%0A2.+%E5%8E%9F%E5%A7%8B%E7%B6%B2%E5%9D%80%EF%BC%9A%0A3.+%E9%A0%81%E9%9D%A2%E4%B8%8A%E9%A1%AF%E7%A4%BA%E7%9A%84%E5%8E%9F%E6%96%87%EF%BC%88%E4%BE%8B%E5%A6%82+Taiwan%2C+China%EF%BC%89%EF%BC%9A%0A4.+%E7%99%BC%E7%8F%BE%E6%97%A5%E6%9C%9F%EF%BC%9A%0A5.+%E8%AB%8B%E7%9B%B4%E6%8E%A5%E6%8B%96%E6%9B%B3%E4%B8%8A%E5%82%B3%E7%95%B6%E6%97%A5%E6%88%AA%E5%9C%96%EF%BC%9A"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=pilot.roger.lin%40gmail.com&su=%5B%E5%9B%9E%E5%A0%B1%E6%96%B0%E8%AA%A4%E6%A8%99%5D%20%E7%B6%B2%E7%AB%99%E6%88%96%E6%A9%9F%E6%A7%8B%E5%90%8D%E7%A8%B1&body=%E8%AB%8B%E6%8F%90%E4%BE%9B%E4%BB%A5%E4%B8%8B%E8%B3%87%E8%A8%8A%EF%BC%88%E7%B6%93%E4%BA%BA%E5%B7%A5%E6%A0%B8%E5%AF%A6%E6%88%AA%E5%9C%96%E5%BE%8C%E5%88%97%E5%85%A5%E6%B8%85%E5%86%8A%EF%BC%89%EF%BC%9A%0A%0A1.%20%E7%B6%B2%E7%AB%99%EF%BC%8F%E6%A9%9F%E6%A7%8B%E5%90%8D%E7%A8%B1%EF%BC%9A%0A2.%20%E5%8E%9F%E5%A7%8B%E7%B6%B2%E5%9D%80%EF%BC%9A%0A3.%20%E9%A0%81%E9%9D%A2%E4%B8%8A%E9%A1%AF%E7%A4%BA%E7%9A%84%E5%8E%9F%E6%96%87%EF%BC%88%E4%BE%8B%E5%A6%82%20Taiwan%2C%20China%EF%BC%89%EF%BC%9A%0A4.%20%E7%99%BC%E7%8F%BE%E6%97%A5%E6%9C%9F%EF%BC%9A%0A5.%20%E8%AB%8B%E9%99%84%E4%B8%8A%E7%95%B6%E6%97%A5%E6%88%AA%E5%9C%96%E6%AA%94%E6%A1%88"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -73,11 +73,9 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
             <a
               className="underline decoration-line underline-offset-4 hover:text-ink"
-              href="https://github.com/studentlin2004/us-websites-taiwan-china-naming"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="https://pilotroger.com/"
             >
-              原始清冊
+              pilotroger.com
             </a>
           </div>
         </div>
@@ -112,7 +110,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              本站託管於 GitHub Pages，所有觀測清冊、存證截圖與信件範本皆免費公開。若你想請站長喝杯咖啡、補貼個人開發與每週人工複查時間，歡迎透過下方 LINE Pay 掃碼小額支持。
+              本站所有觀測清冊、存證截圖與信件範本皆免費公開。若你想請站長喝杯咖啡、補貼個人開發與每週人工複查時間，歡迎透過下方 LINE Pay 掃碼小額支持。
             </p>
 
             <div className="mt-4 flex justify-center border border-line bg-white p-4">
