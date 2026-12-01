@@ -144,6 +144,8 @@ function Act() {
             key={letter.id}
             title={letter.title}
             when={letter.when}
+            to={letter.to}
+            toNote={letter.toNote}
             subject={letter.subject}
             body={fillTemplate(letter.body, senderName, today)}
           />
@@ -156,15 +158,20 @@ function Act() {
 function LetterCard({
   title,
   when,
+  to,
+  toNote,
   subject,
   body,
 }: {
   title: string;
   when: string;
+  to?: string;
+  toNote?: string;
   subject: string;
   body: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     setCopied(false);
@@ -180,6 +187,20 @@ function LetterCard({
     }
   }
 
+  async function copyRecipient() {
+    if (!to) return;
+    try {
+      await navigator.clipboard.writeText(to);
+      setCopiedEmail(true);
+    } catch {
+      setCopiedEmail(false);
+    }
+  }
+
+  const mailtoHref = to
+    ? `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    : undefined;
+
   return (
     <article className="border border-line bg-card">
       <div className="flex flex-col gap-3 border-b border-line px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -187,14 +208,44 @@ function LetterCard({
           <h2 className="font-serif text-xl font-semibold">{title}</h2>
           <p className="mt-1 text-sm text-muted">{when}</p>
         </div>
-        <button
-          type="button"
-          onClick={copy}
-          className="border border-ink bg-ink px-4 py-3 text-sm text-paper"
-        >
-          {copied ? "已複製" : "複製全文"}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {mailtoHref ? (
+            <a
+              href={mailtoHref}
+              className="inline-flex items-center justify-center border border-ink bg-paper px-4 py-3 text-sm text-ink"
+            >
+              開啟郵件寄信
+            </a>
+          ) : null}
+          <button
+            type="button"
+            onClick={copy}
+            className="border border-ink bg-ink px-4 py-3 text-sm text-paper"
+          >
+            {copied ? "已複製" : "複製全文"}
+          </button>
+        </div>
       </div>
+      {to || toNote ? (
+        <div className="flex flex-col gap-2 border-b border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-xs">
+            <span className="font-mono text-muted">收件：</span>
+            {to ? <span className="font-mono font-medium text-ink">{to}</span> : null}
+            {toNote ? (
+              <span className={`text-muted ${to ? "ml-2" : ""}`}>{toNote}</span>
+            ) : null}
+          </div>
+          {to ? (
+            <button
+              type="button"
+              onClick={copyRecipient}
+              className="self-start border border-line bg-paper px-3 py-1.5 font-mono text-xs text-ink sm:self-auto"
+            >
+              {copiedEmail ? "已複製信箱" : "複製信箱"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
       <p className="border-b border-line px-4 py-3 font-mono text-xs text-muted">主旨：{subject}</p>
       <pre className="overflow-x-auto whitespace-pre-wrap px-4 py-4 font-sans text-sm leading-relaxed">{body}</pre>
     </article>

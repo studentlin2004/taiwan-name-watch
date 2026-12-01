@@ -2,6 +2,8 @@ export type Letter = {
   id: string;
   title: string;
   when: string;
+  to?: string;
+  toNote?: string;
   subject: string;
   body: string;
 };
@@ -11,6 +13,8 @@ export const letters: Letter[] = [
     id: "mastersportal",
     title: "給 Mastersportal",
     when: "在台灣打開頁面時，先將 Personalised for students from 切為外國國籍，確認看到 Taiwan (China) 並截圖後再寄。",
+    to: "info@studyportals.com",
+    toNote: "官方公開資訊回報信箱（2026-12-01 於 mastersportal.com/about-us 核對）",
     subject: "Request to list Taiwan as Taiwan for all visitors, not Taiwan (China)",
     body: `Hello,
 
@@ -31,6 +35,7 @@ Thank you,
     id: "mofa",
     title: "給外交部的說明",
     when: "只附你當天截過的頁面。外交部信箱以部網當天公告為準。",
+    toNote: "請透過外交部全球資訊網「民意信箱」送出（以部網當天公告入口為準）",
     subject: "檢附公開資料：ISO 3166 與留學平台對台灣的標註",
     body: `外交部您好：
 
