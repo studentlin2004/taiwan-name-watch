@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ActionSummaryBanner } from "@/components/action-banner";
 import { HistoryCollapsibleRow } from "@/components/history-row";
 import { KindMark, StatusMark } from "@/components/marks";
 import { Shell } from "@/components/shell";
@@ -23,7 +24,11 @@ function Home() {
         </p>
       </section>
 
-      <section className="grid border-b border-line sm:grid-cols-3">
+      <div className="mt-6">
+        <ActionSummaryBanner mode="home" />
+      </div>
+
+      <section className="mt-6 grid border-y border-line sm:grid-cols-3">
         <Stat n={countStatus("verified")} label="已核實，可以先處理" />
         <Stat n={countStatus("review")} label="有記載，寄出前要再看" />
         <Stat n={countStatus("history")} label="曾經發生，已摺疊結案" />

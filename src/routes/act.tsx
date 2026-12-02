@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type FormEvent, useEffect, useState } from "react";
+import { ActionSummaryBanner } from "@/components/action-banner";
 import { HistoryCollapsibleRow } from "@/components/history-row";
 import { Shell } from "@/components/shell";
 import { cases, SNAPSHOT } from "@/data/cases";
@@ -117,6 +118,10 @@ function Act() {
       <p className="mt-3 max-w-2xl text-muted">
         短、附原始連結、附當日存證截圖。不要寫成代表政府，不要把沒核對過的名單一起寄出。
       </p>
+
+      <div className="mt-6">
+        <ActionSummaryBanner mode="act" />
+      </div>
 
       <div className="mt-6 flex flex-col gap-3 border border-line bg-card px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
@@ -247,6 +252,7 @@ function LetterCard({
     try {
       await navigator.clipboard.writeText(to);
       setCopiedEmail(true);
+      recordAction();
     } catch {
       setCopiedEmail(false);
     }
