@@ -38,18 +38,26 @@ export function Shell({ children }: { children: ReactNode }) {
             </Link>
             <p className="mt-1 text-xs text-muted">誤標清冊與更正行動</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/act"
-              className="inline-flex items-center gap-1.5 border border-stamp/50 bg-card px-2.5 py-1 font-mono text-xs text-stamp hover:border-stamp"
+          <div className="flex flex-col gap-1.5 sm:items-end">
+            <a
+              href="https://pilotroger.com/"
+              className="text-sm font-medium text-stamp underline decoration-line underline-offset-4 hover:text-ink"
             >
-              <span>已號召</span>
-              <strong className="font-semibold">
-                {total === null ? "…" : total.toLocaleString("zh-Hant-TW")}
-              </strong>
-              <span>人次正名行動</span>
-            </Link>
-            <p className="font-mono text-xs text-muted">觀測日 {SNAPSHOT}</p>
+              ← 回飛行員林睿哲個人網站
+            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/act"
+                className="inline-flex items-center gap-1.5 border border-stamp/50 bg-card px-2.5 py-1 font-mono text-xs text-stamp hover:border-stamp"
+              >
+                <span>已號召</span>
+                <strong className="font-semibold">
+                  {total === null ? "…" : total.toLocaleString("zh-Hant-TW")}
+                </strong>
+                <span>人次正名行動</span>
+              </Link>
+              <p className="font-mono text-xs text-muted">觀測日 {SNAPSHOT}</p>
+            </div>
           </div>
         </div>
         <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-3">
