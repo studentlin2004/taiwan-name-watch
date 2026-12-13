@@ -12,7 +12,8 @@ permissions:
 
 jobs:
   verify-cases:
-    runs-on: ubuntu-latest
+    # Playwright 1.50 不支援 ubuntu-latest（26.04），固定在 24.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
