@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
-import { SNAPSHOT } from "@/data/cases";
+import { LAST_UPDATED } from "@/data/cases";
 import { useTotalActionCount } from "@/lib/actionCount";
+import { usePageMeta } from "@/lib/page-meta";
 import { assetUrl } from "@/lib/asset";
 
 const NAV = [
@@ -14,6 +15,7 @@ const NAV = [
 export function Shell({ children }: { children: ReactNode }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const { total } = useTotalActionCount();
+  usePageMeta();
 
   useEffect(() => {
     if (!supportOpen) return;
@@ -36,7 +38,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link to="/" className="mt-0.5 block font-serif text-2xl font-semibold leading-tight sm:text-3xl">
               台灣國際名稱守望
             </Link>
-            <p className="mt-1 text-xs text-muted">誤標清冊與更正行動</p>
+            <p className="mt-1 text-xs text-muted">我們一起為台灣發聲</p>
           </div>
           <div className="flex flex-col gap-1.5 sm:items-end">
             <a
@@ -56,7 +58,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 </strong>
                 <span>人次正名行動</span>
               </Link>
-              <p className="font-mono text-xs text-muted">觀測日 {SNAPSHOT}</p>
+              <p className="font-mono text-xs text-muted">最後更新時間 {LAST_UPDATED}</p>
             </div>
           </div>
         </div>
@@ -71,6 +73,9 @@ export function Shell({ children }: { children: ReactNode }) {
               {item.label}
             </Link>
           ))}
+          <Link to="/en" lang="en" className="ml-auto shrink-0 px-3 py-3 text-sm text-muted hover:text-ink">
+            English
+          </Link>
         </nav>
       </header>
       <main className="mx-auto max-w-5xl px-5 py-8">{children}</main>

@@ -3,15 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -30,19 +29,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # 型別、清冊規則、信件與巡檢的測試；沒過就不會上線
+      - name: 檢查
+        run: npm run check
+
       - name: Build static site
-        env:
-          GITHUB_PAGES: "true"
-        run: |
-          npm run build
-          cp dist/index.html dist/404.html
+        run: npm run build:subpath
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
