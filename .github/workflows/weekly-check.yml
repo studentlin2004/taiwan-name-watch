@@ -1,19 +1,26 @@
+# 每週一早上巡檢已核實的頁面。結果寫到 patrol-data 分支的 patrol.json，網站打開時會讀。
+# 只有「頁面讀得到但沒看到原文」或「連續四次讀不到」才通知，而且都留在同一張問題單，不會每週開新的。
 name: Weekly Case Check
 
 on:
   schedule:
-    # Every Monday at 01:00 UTC (09:00 Asia/Taipei)
+    # 每週一 01:00 UTC（台灣 09:00）
     - cron: "0 1 * * 1"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # 只用來更新 patrol-data 分支
   issues: write
+
+concurrency:
+  group: weekly-check
+  cancel-in-progress: false
 
 jobs:
   verify-cases:
     # Playwright 1.50 不支援 ubuntu-latest（26.04），固定在 24.04
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,28 +35,50 @@ jobs:
           npm install --no-save playwright@1.50.0
           npx playwright install --with-deps chromium
 
-      - name: Run weekly verification
-        run: node .github/scripts/weekly-check.mjs
+      - name: 取回上次紀錄
+        run: |
+          if git fetch --depth=1 origin patrol-data; then
+            git show FETCH_HEAD:patrol.json > previous-patrol.json || rm -f previous-patrol.json
+          fi
 
-      - name: Open issue when status changes
+      - name: 巡檢
+        run: |
+          node .github/scripts/weekly-check.mjs
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 寫回 patrol-data 分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin patrol-data; then
+            git worktree add --detach "$RUNNER_TEMP/patrol" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/patrol"
+            git -C "$RUNNER_TEMP/patrol" checkout --orphan patrol-data
+            git -C "$RUNNER_TEMP/patrol" rm -rfq .
+          fi
+          cp patrol.json "$RUNNER_TEMP/patrol/patrol.json"
+          cd "$RUNNER_TEMP/patrol"
+          git add patrol.json
+          git diff --cached --quiet || git commit -m "巡檢 $(date -u +%F)"
+          git push origin HEAD:patrol-data
+
+      - name: 需要人看才通知
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require("node:fs");
-            const meta = JSON.parse(fs.readFileSync("weekly-check-meta.json", "utf8"));
-            const body = fs.readFileSync("weekly-check-report.md", "utf8");
-
-            core.summary.addRaw(body).write();
-
-            if (!meta.hasChangeOrWarning && context.eventName === "schedule") {
-              core.info("All verified cases still show expected phrases; no issue needed.");
+            if (!fs.existsSync("alert.md")) {
+              core.info("沒有需要人工看的變動，不通知。");
               return;
             }
-
-            const title = `[自動巡檢] ${meta.checkedDate} 標註狀態變動／複查通知`;
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title,
-              body,
-            });
+            const body = fs.readFileSync("alert.md", "utf8");
+            const title = "[自動巡檢] 需要人工看的頁面";
+            const { owner, repo } = context.repo;
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open" });
+            const existing = open.find((issue) => issue.title === title && !issue.pull_request);
+            if (existing) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body });
+            }

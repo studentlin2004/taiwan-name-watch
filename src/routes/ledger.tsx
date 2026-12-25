@@ -9,7 +9,15 @@ import { useHandled } from "@/lib/handled";
 export const Route = createFileRoute("/ledger")({ component: Ledger });
 
 const STATUSES: Array<Status | "all"> = ["all", "verified", "review", "history"];
-const KINDS: Array<Kind | "all"> = ["all", "standard", "site", "organization", "airline", "incident"];
+const KINDS: Array<Kind | "all"> = [
+  "all",
+  "standard",
+  "government",
+  "site",
+  "organization",
+  "airline",
+  "incident",
+];
 
 function Ledger() {
   const [query, setQuery] = useState("");
@@ -84,7 +92,7 @@ function Ledger() {
                       <span className="font-mono text-xs text-muted">{item.code}</span>
                       <StatusMark status={item.status} />
                       <KindMark kind={item.kind} />
-                      {item.screenshot ? (
+                      {item.screenshots?.length ? (
                         <span className="font-mono text-xs text-muted">附截圖</span>
                       ) : null}
                       {ids.includes(item.id) ? (
@@ -92,7 +100,7 @@ function Ledger() {
                       ) : null}
                     </div>
                     <p className="mt-2 text-lg font-medium">{item.name}</p>
-                    <p className="font-mono text-sm">{item.phrase}</p>
+                    <p className="break-words font-mono text-sm">{item.phrase}</p>
                     <p className="mt-1 text-sm text-muted">{item.publisher}</p>
                   </Link>
                 </li>

@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { letters } from "@/data/letters";
+import { todayInTaipei } from "@/lib/letter";
 
 const NAMESPACE = "studentlin2004-taiwan-name-watch";
 const BASE_URL = "https://abacus.jasoncameron.dev";
 const ACTED_STORAGE_KEY = "tnw-acted-v1";
+/** 只存在這台瀏覽器：哪一天寄過哪封，用來提醒不要重複寄 */
+const ACTED_AT_STORAGE_KEY = "tnw-acted-at-v1";
 
 type Listener = () => void;
 
@@ -77,14 +80,40 @@ function saveActedKey(key: string): boolean {
   return true;
 }
 
+function readActedAt(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(ACTED_AT_STORAGE_KEY) ?? "{}") as unknown;
+    return typeof parsed === "object" && parsed !== null ? (parsed as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveActedAt(key: string): void {
+  try {
+    const current = readActedAt();
+    if (current[key]) return;
+    window.localStorage.setItem(
+      ACTED_AT_STORAGE_KEY,
+      JSON.stringify({ ...current, [key]: todayInTaipei() }),
+    );
+  } catch {
+    // 存不了就只是不提醒
+  }
+}
+
 export function useActionCount(counterKey: string) {
   const [count, setCount] = useState<number | null>(() =>
     counterKey in countsStore ? countsStore[counterKey] : null,
   );
   const [acted, setActed] = useState(false);
+  const [actedOn, setActedOn] = useState<string | null>(null);
 
   useEffect(() => {
     setActed(readActedKeys().includes(counterKey));
+    const at = readActedAt()[counterKey];
+    setActedOn(typeof at === "string" ? at : null);
     ensureCounterLoaded(counterKey);
     setCount(counterKey in countsStore ? countsStore[counterKey] : null);
 
@@ -96,6 +125,7 @@ export function useActionCount(counterKey: string) {
 
   const recordAction = useCallback(() => {
     const isFirstTime = saveActedKey(counterKey);
+    if (isFirstTime) saveActedAt(counterKey);
     setActed(true);
     if (!isFirstTime) {
       emitChange();
@@ -103,7 +133,8 @@ export function useActionCount(counterKey: string) {
     }
 
     const prev = countsStore[counterKey];
-    countsStore[counterKey] = typeof prev === "number" ? prev + 1 : 1;
+    // 還沒讀到目前累計時不要亂填 1，等伺服器回傳正確數字
+    if (typeof prev === "number") countsStore[counterKey] = prev + 1;
     emitChange();
 
     fetch(`${BASE_URL}/hit/${NAMESPACE}/${encodeURIComponent(counterKey)}`)
@@ -120,7 +151,7 @@ export function useActionCount(counterKey: string) {
       });
   }, [counterKey]);
 
-  return { count, acted, recordAction };
+  return { count, acted, actedOn, recordAction };
 }
 
 export type ActionBreakdownItem = {
@@ -128,12 +159,6 @@ export type ActionBreakdownItem = {
   counterKey: string;
   shortLabel: string;
   count: number | null;
-};
-
-const SHORT_LABELS: Record<string, string> = {
-  mastersportal: "寄信給 Mastersportal",
-  mofa: "通報台灣外交部",
-  airline: "寄信給航空公司",
 };
 
 function computeSummary(): {
@@ -144,7 +169,7 @@ function computeSummary(): {
   const breakdown: ActionBreakdownItem[] = letters.map((letter) => ({
     id: letter.id,
     counterKey: letter.counterKey,
-    shortLabel: SHORT_LABELS[letter.id] ?? letter.title,
+    shortLabel: letter.shortLabel,
     count: letter.counterKey in countsStore ? countsStore[letter.counterKey] : null,
   }));
 

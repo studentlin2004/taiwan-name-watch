@@ -23,7 +23,11 @@ export function useHandled() {
   function toggle(id: string) {
     setIds((current) => {
       const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
-      window.localStorage.setItem(KEY, JSON.stringify(next));
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {
+        // 無痕模式存不了：這次畫面上有效就好
+      }
       return next;
     });
   }

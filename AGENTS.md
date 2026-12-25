@@ -6,7 +6,7 @@
 
 台灣國際名稱守望（Taiwan Name Watch）的頁面與資料。相關文字清冊在
 https://github.com/studentlin2004/us-websites-taiwan-china-naming
-兩份要一起改：案例事實以 `src/data/cases.ts` 和清冊庫的 `INVENTORY.md` 為準，不要各寫各的。
+兩份要一致：案例事實以 `src/data/cases.ts` 為準，清冊庫的 `INVENTORY.md`、`TEMPLATES.md` 由 `npm run export` 產生，不要手改。
 
 ## 不准做的事
 
@@ -22,3 +22,11 @@ https://github.com/studentlin2004/us-websites-taiwan-china-naming
 
 - 改文案、改一筆已有出處的案例、補上使用者或瀏覽器實測截圖確認過的新案例（存證截圖放 `public/evidence/`）。
 - 新案例要有：出版者、原文、網址、核對日、等級（verified / review / history）。已結案（history）案例在頁面上預設以單行摺疊呈現。
+- 標 verified 一定要有 `verifiedOn` 和同一天的截圖；沒有就標 review。`npm run check` 會擋。
+
+## 改完一定要做
+
+1. `npm run check` 要全過。上面這些規則大多已寫成程式檢查，沒過不要硬上。
+2. 信件裡的日期只能用 `{{date:附件代號}}`（截圖真正的日期）或 `{{today}}`（寄信人自己當天看到的）。不要直接寫日期，也不要用寄信當天充當截圖日期。
+3. 上線步驟照 [README.md](README.md)。只改這裡、沒有把 `dist` 放進正式站的網站庫，正式站不會變；反過來只改正式站的檔案，下次重建就會不見。
+4. 巡檢讀不到頁面，不等於已改正。要人工打開確認，才能改成 history。

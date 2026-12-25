@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActRouteImport } from './routes/act'
+import { Route as EnRouteImport } from './routes/en'
 import { Route as LedgerRouteImport } from './routes/ledger'
 import { Route as MethodRouteImport } from './routes/method'
 import { Route as CasesIdRouteImport } from './routes/cases.$id'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const ActRoute = ActRouteImport.update({
   id: '/act',
   path: '/act',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LedgerRoute = LedgerRouteImport.update({
@@ -44,6 +50,7 @@ const CasesIdRoute = CasesIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/act': typeof ActRoute
+  '/en': typeof EnRoute
   '/ledger': typeof LedgerRoute
   '/method': typeof MethodRoute
   '/cases/$id': typeof CasesIdRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/act': typeof ActRoute
+  '/en': typeof EnRoute
   '/ledger': typeof LedgerRoute
   '/method': typeof MethodRoute
   '/cases/$id': typeof CasesIdRoute
@@ -59,21 +67,23 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/act': typeof ActRoute
+  '/en': typeof EnRoute
   '/ledger': typeof LedgerRoute
   '/method': typeof MethodRoute
   '/cases/$id': typeof CasesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/act' | '/ledger' | '/method' | '/cases/$id'
+  fullPaths: '/' | '/act' | '/en' | '/ledger' | '/method' | '/cases/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/act' | '/ledger' | '/method' | '/cases/$id'
-  id: '__root__' | '/' | '/act' | '/ledger' | '/method' | '/cases/$id'
+  to: '/' | '/act' | '/en' | '/ledger' | '/method' | '/cases/$id'
+  id: '__root__' | '/' | '/act' | '/en' | '/ledger' | '/method' | '/cases/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ActRoute: typeof ActRoute
+  EnRoute: typeof EnRoute
   LedgerRoute: typeof LedgerRoute
   MethodRoute: typeof MethodRoute
   CasesIdRoute: typeof CasesIdRoute
@@ -93,6 +103,13 @@ declare module '@tanstack/react-router' {
       path: '/act'
       fullPath: '/act'
       preLoaderRoute: typeof ActRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ledger': {
@@ -122,6 +139,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ActRoute: ActRoute,
+  EnRoute: EnRoute,
   LedgerRoute: LedgerRoute,
   MethodRoute: MethodRoute,
   CasesIdRoute: CasesIdRoute,

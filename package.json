@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:subpath": "GITHUB_PAGES=true vite build",
+    "check": "tsc --noEmit && node scripts/check-data.ts && node --test scripts/*.test.ts scripts/*.test.mjs",
+    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "build:subpath": "GITHUB_PAGES=true npm run build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "export": "node scripts/export-inventory.ts",
+    "publish:site": "node scripts/publish.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.114.0",
