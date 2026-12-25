@@ -5,7 +5,7 @@
       "state": "unreadable",
       "note": "HTTP 403",
       "lastReadOn": null,
-      "unreadableInARow": 1
+      "unreadableInARow": 2
     },
     "un-m49": {
       "state": "present",
@@ -14,10 +14,10 @@
       "unreadableInARow": 0
     },
     "cebu-pacific": {
-      "state": "unreadable",
-      "note": "HTTP 410",
-      "lastReadOn": null,
-      "unreadableInARow": 1
+      "state": "present",
+      "note": "",
+      "lastReadOn": "2026-12-25",
+      "unreadableInARow": 0
     },
     "south-africa-sars": {
       "state": "present",
