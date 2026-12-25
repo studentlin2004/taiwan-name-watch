@@ -21,7 +21,7 @@ export function mergeResults(previous, checkedOn, outcomes) {
   return { checkedOn, results };
 }
 
-/** 哪些要通知站長：這次才變成「沒看到原文」的，以及剛好連續四次讀不到的 */
+/** 哪些要通知站長：這次才變成「沒看到原文」的，以及每連續四次（約一個月）讀不到的 */
 export function needsAttention(previous, current) {
   const alerts = [];
   for (const [id, now] of Object.entries(current.results)) {
@@ -29,8 +29,8 @@ export function needsAttention(previous, current) {
     if (now.state === "changed" && before?.state !== "changed") {
       alerts.push({ id, reason: "頁面讀得到，但沒看到原文。請打開原頁確認是不是已改正" });
     }
-    if (now.unreadableInARow === 4) {
-      alerts.push({ id, reason: "連續四次讀不到頁面。請人工打開核對一次" });
+    if (now.unreadableInARow > 0 && now.unreadableInARow % 4 === 0) {
+      alerts.push({ id, reason: `連續 ${now.unreadableInARow} 週讀不到頁面（多半是對方擋程式）。請人工打開核對一次` });
     }
   }
   return alerts;

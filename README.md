@@ -33,7 +33,7 @@ npm run publish:site -- <正式站網站庫裡的 taiwan-name-watch 資料夾>
 ## 每週巡檢
 
 每週一早上九點自動打開已核實的頁面比對原文，結果寫到 `patrol-data` 分支的 `patrol.json`，網站打開時會讀。
-結果分三種：仍看得到、讀得到但沒看到原文、讀不到。只有第二種，或連續四次讀不到，才會通知，而且都留在同一張問題單。
-ISO 的頁面要先同意瀏覽條款，不由程式代按，請每月人工核對一次。
+結果分三種：仍看得到、讀得到但沒看到原文、讀不到。只有第二種，或每連續四週讀不到，才會通知，而且都留在同一張問題單。
+Mastersportal 和宿霧太平洋航空會擋程式，ISO 要先同意瀏覽條款，這三個不想辦法繞過，每月照提醒人工核對一次。
 
 文字清冊：[us-websites-taiwan-china-naming](https://github.com/studentlin2004/us-websites-taiwan-china-naming)

@@ -16,15 +16,15 @@ test("讀得到頁面才判斷有沒有改", () => {
   assert.equal(classify({ text: "236 Master's degrees in Taiwan", marker, phrase }), "changed");
 });
 
-test("讀不到不通知；連續四次才提醒一次", () => {
+test("讀不到不會每週吵；每連續四週才提醒一次人工核對", () => {
   let previous = null;
   const alerts = [];
-  for (let week = 1; week <= 6; week++) {
+  for (let week = 1; week <= 9; week++) {
     const current = mergeResults(previous, `2027-01-0${week}`, { a: { state: "unreadable" } });
     alerts.push(needsAttention(previous, current).length);
     previous = current;
   }
-  assert.deepEqual(alerts, [0, 0, 0, 1, 0, 0]);
+  assert.deepEqual(alerts, [0, 0, 0, 1, 0, 0, 0, 1, 0]);
 });
 
 test("原文消失只通知一次，不會每週重開一張", () => {

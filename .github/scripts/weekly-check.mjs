@@ -113,6 +113,7 @@ if (alerts.length > 0) {
       `${checkedOn} 的巡檢有 ${alerts.length} 件要人工看：`,
       "",
       ...alerts.map((alert) => `- **[${nameOf(alert.id).name}](${nameOf(alert.id).url})**：${alert.reason}。`),
+      "- 順便核對 [ISO 3166-1](https://www.iso.org/obp/ui/#iso:code:3166:TW)：要先同意瀏覽條款，程式不代按。",
       "",
       "確認真的改回 Taiwan 以後，把 `src/data/cases.ts` 那一筆改成 `history`（拿掉 `verifiedOn`），並把該案從外交部那封信拿掉。`npm run check` 會提醒漏掉的地方。",
     ].join("\n"),
